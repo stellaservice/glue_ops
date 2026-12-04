@@ -24,7 +24,7 @@ jobs:
   publish-npm:
     needs: ci
     runs-on: ubuntu-22.04
-    container: node:20.8.0-slim
+    container: node:25.6.1-slim
     steps:
       - uses: actions/checkout@v3
       - run: npm install

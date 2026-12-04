@@ -6,9 +6,11 @@ jobs:
   ci:
     runs-on: ubuntu-22.04
     container:
-      image: node:20.8.0-buster
+      image: node:25.6.1-slim
       options: -u root
     steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v3
       - name: Install dependencies
         run: npm install
